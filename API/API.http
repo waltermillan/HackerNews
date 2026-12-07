@@ -1,6 +1,12 @@
-@API_HostAddress = http://localhost:5029
+@API_HostAddress = http://localhost:5184
 
-GET {{API_HostAddress}}/weatherforecast/
+### Best 10 stories
+GET {{API_HostAddress}}/api/stories/best/10
 Accept: application/json
 
-###
+### Validation error (n must be between 1 and 200)
+GET {{API_HostAddress}}/api/stories/best/0
+Accept: application/json
+
+### Health check (Healthy once the first snapshot is loaded)
+GET {{API_HostAddress}}/health

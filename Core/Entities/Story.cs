@@ -1,11 +1,14 @@
 ﻿namespace HackerNews.Core.Entities;
 
-public class Story
-{
-    public string Title { get; set; } = string.Empty;
-    public string Url { get; set; } = string.Empty;
-    public string Author { get; set; } = string.Empty;
-    public long Time { get; set; }
-    public int Score { get; set; }
-    public int CommentCount { get; set; }
-}
+/// <summary>
+/// A Hacker News story, already mapped to the domain model.
+/// Immutable so that a cached snapshot can be shared safely between concurrent requests.
+/// </summary>
+public sealed record Story(
+    int Id,
+    string Title,
+    string? Url,
+    string Author,
+    DateTimeOffset Time,
+    int Score,
+    int CommentCount);
