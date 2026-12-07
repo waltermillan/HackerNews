@@ -1,5 +1,7 @@
 # HackerNews - Best Stories API
 
+[![CI](https://github.com/waltermillan/HackerNews/actions/workflows/ci.yml/badge.svg)](https://github.com/waltermillan/HackerNews/actions/workflows/ci.yml)
+
 A RESTful API built with **ASP.NET Core 8** that returns the best *n* stories from the
 [Hacker News API](https://github.com/HackerNews/API), sorted by score in descending order.
 
@@ -20,6 +22,7 @@ on a fixed schedule, so the traffic sent to Hacker News does not grow with the t
   - Validation of `n` (1-200), `ProblemDetails` errors, `503 + Retry-After` before the first load, `/health` endpoint.
   - Strongly typed, validated configuration (`IOptions<HackerNewsOptions>`).
   - Unit and integration tests (`WebApplicationFactory`) with hand-written fakes.
+- **07/12/2026**: CI with GitHub Actions (restore, build and test on every push and pull request to `main`).
 
 ---
 
@@ -189,7 +192,7 @@ Hand-written fakes are used instead of a mocking library: they are easier to rea
 - **HTTP caching**: `ETag` / `Cache-Control` headers (or Output Caching) so clients and proxies can reuse responses.
 - **Rate limiting** per client (`Microsoft.AspNetCore.RateLimiting`) to protect this API itself.
 - **Observability**: OpenTelemetry traces and metrics (refresh duration, failures, snapshot age), structured logging.
-- **Delivery**: Dockerfile, GitHub Actions pipeline (build, test, coverage), API versioning.
+- **Delivery**: Dockerfile, code coverage report in the CI pipeline, API versioning.
 
 ---
 
@@ -198,4 +201,5 @@ Hand-written fakes are used instead of a mocking library: they are easier to rea
 - `IHttpClientFactory` (typed client) + `Microsoft.Extensions.Http.Resilience`
 - `BackgroundService`, Options pattern with validation, Health Checks, ProblemDetails
 - xUnit, `WebApplicationFactory`
+- GitHub Actions (CI)
 - Swagger / OpenAPI
